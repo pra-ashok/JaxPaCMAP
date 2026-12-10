@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >-
+  If you use JaxPaCMAP, please cite both this software and the original
+  PaCMAP paper listed in references.
+type: software
+title: "JaxPaCMAP: PaCMAP dimensionality reduction with JAX"
+authors:
+  - family-names: Patil
+    given-names: Pratik
+version: 0.1.0
+repository-code: https://github.com/pra-ashok/JaxPaCMAP
+url: https://github.com/pra-ashok/JaxPaCMAP
+license: Apache-2.0
+references:
+  - type: article
+    title: >-
+      Understanding How Dimension Reduction Tools Work: An Empirical Approach
+      to Deciphering t-SNE, UMAP, TriMap, and PaCMAP for Data Visualization
+    authors:
+      - family-names: Wang
+        given-names: Yingfan
+      - family-names: Huang
+        given-names: Haiyang
+      - family-names: Rudin
+        given-names: Cynthia
+      - family-names: Shaposhnik
+        given-names: Yaron
+    journal: Journal of Machine Learning Research
+    year: 2021
+    volume: "22"
+    issue: "201"
+    start: "1"
+    end: "73"
+    url: https://www.jmlr.org/papers/v22/20-1061.html

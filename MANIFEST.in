@@ -1,8 +1,9 @@
-include LICENSE NOTICE README.md mkdocs.yml
+include LICENSE NOTICE README.md CITATION.cff mkdocs.yml
+recursive-include .github *.yml *.md
 recursive-include src *.py py.typed
 recursive-include tests *.py
 recursive-include examples *.py *.md
 recursive-include benchmarks *.py *.md
 recursive-include data *.json *.md
-recursive-include docs *.md *.css *.json *.png
+recursive-include docs *.md *.css *.json *.png *.bib
 recursive-include results *.json *.npy *.png *.xml

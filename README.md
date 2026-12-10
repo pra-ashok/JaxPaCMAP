@@ -66,9 +66,25 @@ python3 -m mkdocs serve
 
 Run `python3 -m mkdocs build --strict` to build the site in `site/`. The GitHub Actions workflow checks the site on pull requests and deploys changes from the default branch. Enable **GitHub Actions** under **Settings → Pages → Build and deployment** in the repository to use deployment.
 
-## Cite the method
+The package workflow builds and tests distributions, then publishes them to
+PyPI when a matching GitHub release is published. See the
+[publishing guide](.github/RELEASING.md) for the PyPI and GitHub Pages setup.
 
-Yingfan Wang, Haiyang Huang, Cynthia Rudin and Yaron Shaposhnik (2021). *Understanding How Dimension Reduction Tools Work: An Empirical Approach to Deciphering t-SNE, UMAP, TriMap, and PaCMAP for Data Visualization.* Journal of Machine Learning Research, 22(201), 1–73. [Paper](https://www.jmlr.org/papers/v22/20-1061.html).
-[Original implementation](https://github.com/YingfanWang/PaCMAP)
+## Citation
+
+If you use JaxPaCMAP in research, please cite both the software and the original
+PaCMAP paper:
+
+1. Pratik Patil. *JaxPaCMAP: PaCMAP dimensionality reduction with JAX*.
+   GitHub. [Repository](https://github.com/pra-ashok/JaxPaCMAP).
+   Include the version used in your analysis.
+2. Yingfan Wang, Haiyang Huang, Cynthia Rudin and Yaron Shaposhnik (2021).
+   *Understanding How Dimension Reduction Tools Work: An Empirical Approach to
+   Deciphering t-SNE, UMAP, TriMap, and PaCMAP for Data Visualization.*
+   Journal of Machine Learning Research, 22(201), 1–73.
+   [Paper](https://www.jmlr.org/papers/v22/20-1061.html).
+
+[BibTeX for both citations](docs/assets/citations.bib) ·
+[Software citation metadata](CITATION.cff)
 
 Code is licensed under [Apache-2.0](LICENSE). Dataset attribution and separate usage terms are listed in [datasets and sources](docs/datasets.md) and [NOTICE](NOTICE).

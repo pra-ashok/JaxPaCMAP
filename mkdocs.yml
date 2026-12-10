@@ -1,6 +1,7 @@
 site_name: JaxPaCMAP
 site_description: Learn PaCMAP, build an embedding and assess the results with JAX.
 site_url: !ENV [DOCS_SITE_URL, '']
+copyright: 'Authors: <a href="https://pratik.avxcel.com/">Pratik Patil</a>'
 strict: true
 
 theme:
@@ -24,6 +25,7 @@ nav:
   - Reproduce the comparison: benchmarks.md
   - Datasets and sources: datasets.md
   - Python reference: api.md
+  - Citation: citation.md
 
 plugins:
   - search

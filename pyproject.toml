@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-authors = [{name = "JaxPaCMAP contributors"}]
+authors = [{name = "Pratik Patil"}]
 keywords = ["jax", "pacmap", "dimensionality-reduction", "manifold-learning"]
 dependencies = ["jax>=0.4.30", "numpy>=1.24", "scikit-learn>=1.3"]
 classifiers = [
@@ -22,6 +22,9 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
+
+[project.urls]
+Repository = "https://github.com/pra-ashok/JaxPaCMAP"
 
 [project.optional-dependencies]
 # Generic aliases use CUDA 12 and ROCm 7, respectively.

@@ -1,5 +1,7 @@
 # JaxPaCMAP
 
+Authors: [Pratik Patil](https://pratik.avxcel.com/)
+
 A dataset may describe each observation with hundreds of measurements. That is useful for analysis, but difficult to picture. JaxPaCMAP reduces those measurements to a map, usually with two coordinates per observation.
 
 The method aims to keep similar observations nearby while retaining some of the relationships between more distant points. The resulting coordinates are called an **embedding**. They help you explore structure, but cannot preserve
@@ -19,3 +21,5 @@ closer together or further apart. [Working with your data](usage.md) then covers
 A convincing plot needs more than a recognisable shape. The [results](VALIDATION.md) compare local relationships, broader distance patterns and numerical agreement with PaCMAP 0.8.0. They also show the variation in the recorded CPU timings.
 
 For your own comparisons, follow the [benchmark guide](benchmarks.md). For larger datasets or accelerators, read [devices and larger datasets](performance.md) before choosing a neighbour search method.
+
+When using JaxPaCMAP in research, [cite both the software and the PaCMAP paper](citation.md).
