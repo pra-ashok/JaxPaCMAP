@@ -1,0 +1,128 @@
+{
+  "dataset": "mammoth",
+  "source_points": 10000,
+  "fit_points": 10000,
+  "features": 3,
+  "seed": 42,
+  "parameters": {
+    "n_neighbors": 10,
+    "MN_ratio": 0.5,
+    "FP_ratio": 2.0,
+    "num_iters": [
+      100,
+      100,
+      250
+    ]
+  },
+  "environment": {
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "logical_cpus": 9,
+    "jax": "0.12.1",
+    "jaxlib": "0.12.1",
+    "jax_device": "cpu:0",
+    "numpy": "2.3.5",
+    "numba": "0.68.1",
+    "scikit_learn": "1.8.0",
+    "pacmap_reference": "0.8.0",
+    "blas_and_numba_thread_limit": 1,
+    "jax_and_annoy_threads": "Not limited by --threads; no CPU affinity pinned"
+  },
+  "full_pipeline": {
+    "jax": {
+      "neighbor_backend": "sklearn",
+      "first_fit": {
+        "fit_seconds": 3.3843231729999843,
+        "stages_seconds": {
+          "preprocessing": 0.027128466000021945,
+          "pairs": 0.5765082140000004,
+          "initialization": 0.003649898000048779,
+          "optimization": 2.429469433999998,
+          "total": 3.3842472229999885
+        }
+      },
+      "repeat_fits": [
+        {
+          "fit_seconds": 4.690603592999992,
+          "stages_seconds": {
+            "preprocessing": 0.0015291370000340976,
+            "pairs": 0.6547769329999937,
+            "initialization": 0.003211824000004526,
+            "optimization": 4.016078058999938,
+            "total": 4.690519075999987
+          }
+        },
+        {
+          "fit_seconds": 4.686890225999946,
+          "stages_seconds": {
+            "preprocessing": 0.0009071419999600039,
+            "pairs": 1.4369070919999558,
+            "initialization": 0.010833982000008291,
+            "optimization": 3.224596105000046,
+            "total": 4.686007044000007
+          }
+        }
+      ]
+    },
+    "reference": {
+      "neighbor_backend": "annoy",
+      "first_fit": {
+        "fit_seconds": 7.512137274999986,
+        "stages_seconds": null
+      },
+      "repeat_fits": [
+        {
+          "fit_seconds": 8.436396382999988,
+          "stages_seconds": null
+        },
+        {
+          "fit_seconds": 5.1861117790000435,
+          "stages_seconds": null
+        }
+      ]
+    }
+  },
+  "quality": {
+    "sample_points": 1000,
+    "triplet_count": 10000,
+    "scores": {
+      "JaxPaCMAP": {
+        "trustworthiness_at_10": 0.98746531234129,
+        "pairwise_distance_spearman": 0.8679989799478434,
+        "random_triplet_accuracy": 0.8592
+      },
+      "PaCMAP 0.8.0": {
+        "trustworthiness_at_10": 0.9830284408329101,
+        "pairwise_distance_spearman": 0.872978138824082,
+        "random_triplet_accuracy": 0.867
+      }
+    }
+  },
+  "fixed_pairs_optimizer": {
+    "initialization": "Identical float32 PCA coordinates from the JaxPaCMAP fit",
+    "pairs": {
+      "neighbors": 100000,
+      "mid_near": 50000,
+      "further": 200000
+    },
+    "jax_lower_and_compile_seconds": 0.5387714680000499,
+    "jax_execution_seconds": 2.9303905060000943,
+    "reference_execution_seconds": 2.7435890780000136,
+    "initial_loss": {
+      "jax": 123180.984375,
+      "reference": 123170.9375
+    },
+    "initial_loss_relative_error": 8.156855183472156e-05,
+    "coordinate_rmse_by_updates": {
+      "1": 4.0760535114501824e-07,
+      "100": 6.541038914664892e-05,
+      "200": 0.011076510958832851,
+      "450": 0.004626807008403361
+    },
+    "last_pre_update_loss": {
+      "jax": 12691.2216796875,
+      "reference": 12690.517578125
+    }
+  },
+  "data_sha256": "90791933d127a82a324189dbc914f6c6ddd2eebca6f99d44e5955543f6892edd"
+}

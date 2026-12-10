@@ -1,0 +1,18 @@
+JaxPaCMAP
+Copyright 2026 JaxPaCMAP contributors
+
+This independent implementation follows the PaCMAP algorithm described by
+Yingfan Wang, Haiyang Huang, Cynthia Rudin, and Yaron Shaposhnik in the Journal
+of Machine Learning Research, 22(201), 1-73, 2021.
+https://www.jmlr.org/papers/v22/20-1061.html
+
+The reference implementation was consulted to reproduce its loss terms,
+sampling rules, optimization schedule, and Adam convention:
+https://github.com/YingfanWang/PaCMAP
+Reference PaCMAP code is distributed under Apache-2.0. Reference authors
+retain their rights. No affiliation or endorsement is implied.
+
+The Mammoth data is redistributed as a separate dataset with the source
+provenance and notices in data/README.md. Other datasets downloaded by the
+examples retain their original owners' terms. The package code license does
+not relicense datasets.

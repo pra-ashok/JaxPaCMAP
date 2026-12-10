@@ -1,0 +1,46 @@
+site_name: JaxPaCMAP
+site_description: Learn PaCMAP, build an embedding and assess the results with JAX.
+site_url: !ENV [DOCS_SITE_URL, '']
+strict: true
+
+theme:
+  name: readthedocs
+  locale: en
+  highlightjs: true
+  hljs_languages:
+    - python
+    - bash
+  navigation_depth: 2
+  collapse_navigation: false
+
+nav:
+  - Overview: index.md
+  - Installation: installation.md
+  - First embedding: quickstart.md
+  - How PaCMAP works: how-it-works.md
+  - Working with your data: usage.md
+  - Devices and larger datasets: performance.md
+  - Results: VALIDATION.md
+  - Reproduce the comparison: benchmarks.md
+  - Datasets and sources: datasets.md
+  - Python reference: api.md
+
+plugins:
+  - search
+
+markdown_extensions:
+  - fenced_code
+  - tables
+  - toc:
+      permalink: true
+
+extra_css:
+  - stylesheets/extra.css
+
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn

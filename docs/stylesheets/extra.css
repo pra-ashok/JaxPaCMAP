@@ -1,0 +1,41 @@
+:root {
+  --pacmap-ink: #223042;
+  --pacmap-accent: #176b70;
+}
+
+body, .rst-content {
+  color: var(--pacmap-ink);
+  line-height: 1.65;
+}
+
+.wy-nav-content {
+  max-width: 1050px;
+}
+
+.wy-side-nav-search, .wy-nav-top {
+  background: var(--pacmap-accent);
+}
+
+.rst-content a {
+  color: #12666c;
+}
+
+.rst-content table.docutils {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  font-size: 0.9rem;
+}
+
+.rst-content table.docutils td,
+.rst-content table.docutils th {
+  white-space: normal;
+}
+
+.rst-content pre {
+  overflow-x: auto;
+}
+
+.rst-content img {
+  height: auto;
+}
