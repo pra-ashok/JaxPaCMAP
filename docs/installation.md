@@ -46,8 +46,8 @@ for CPU use, including the CPU on an Apple silicon Mac.
 | --- | --- | --- |
 | `cuda`, `cuda12` | CUDA 12 | Linux and a compatible NVIDIA driver; JAX 0.4.30 or newer |
 | `cuda13` | CUDA 13 | Linux and a compatible NVIDIA driver; JAX 0.7.2 or newer, requiring Python 3.11 or newer |
-| `rocm`, `rocm7` | ROCm 7 | Linux, a supported AMD GPU and AMD's ROCm 7 package index; JAX 0.12.1 or newer, requiring Python 3.12 or newer |
-| `rocm10` | ROCm 10 | Linux, a supported AMD GPU and AMD's ROCm 10 package index; JAX 0.12.1 or newer, requiring Python 3.12 or newer |
+| `rocm`, `rocm7` | ROCm 7 | Linux, a supported AMD GPU and AMD's ROCm 7 package index; JAX 0.9.2 or newer, requiring Python 3.12 or newer |
+| `rocm10` | ROCm 10 | Linux, a supported AMD GPU and AMD's ROCm 10 package index; JAX 0.9.2 or newer, requiring Python 3.12 or newer |
 | `tpu` | Google Cloud TPU | A TPU VM; JAX installs its matching TPU runtime |
 | `intel` | Intel oneAPI | Linux, a supported Intel GPU and its compute driver; JAX 0.12.1 or newer, requiring Python 3.12 or newer |
 | `apple` | Apple Metal | macOS 14.4 or newer and compatible hardware; pins JAX/jaxlib 0.4.34 with jax-metal 0.1.1, with wheels for Python 3.10–3.13 |
@@ -70,9 +70,7 @@ python3 -m pip install '.[cuda13]'
 ```
 
 JAX installs the matching CUDA libraries through pip. The NVIDIA driver must
-already be installed. See the [JAX installation guide](https://docs.jax.dev/en/latest/installation.html#nvidia-gpu)
-for supported GPUs and driver versions. On a managed cluster with a working
-JAX installation, install the base package into that environment instead.
+already be installed. See the [JAX installation guide](https://docs.jax.dev/en/latest/installation.html#nvidia-gpu) for supported GPUs and driver versions. On a managed cluster with a working JAX installation, install the base package into that environment instead.
 
 ### AMD GPUs
 
@@ -92,10 +90,7 @@ python3 -m pip install '.[rocm10]' --extra-index-url https://stable.repo.amd.com
 ```
 
 These extras include runtime libraries and kernels for all supported GPU
-architectures. The [JAX ROCm guide](https://docs.jax.dev/en/latest/installation.html#amd-gpu-linux)
-also describes smaller, architecture-specific installations and installations
-using an existing system ROCm runtime. Install those JAX environments first,
-then use the base JaxPaCMAP installation.
+architectures. The [JAX ROCm guide](https://docs.jax.dev/en/latest/installation.html#amd-gpu-linux) also describes smaller, architecture-specific installations and installations using an existing system ROCm runtime. Install those JAX environments first, then use the base JaxPaCMAP installation.
 
 ### Google Cloud TPU
 
@@ -106,8 +101,7 @@ python3 -m pip install '.[tpu]'
 ```
 
 JAX selects its compatible TPU runtime, including `libtpu` in current releases.
-There is no need to choose a separate runtime version manually. See the
-[JAX TPU guide](https://docs.jax.dev/en/latest/installation.html#google-cloud-tpu).
+There is no need to choose a separate runtime version manually. See the [JAX TPU guide](https://docs.jax.dev/en/latest/installation.html#google-cloud-tpu).
 
 ### Intel GPUs
 
@@ -118,9 +112,7 @@ python3 -m pip install '.[intel]'
 ```
 
 This selects `jax[oneapi]`, which installs the matching oneAPI plugin and
-runtime dependencies. Intel GPU support is experimental. Follow the
-[JAX Intel GPU guide](https://docs.jax.dev/en/latest/installation.html#intel-gpu)
-for supported hardware and driver setup.
+runtime dependencies. Intel GPU support is experimental. Follow the [JAX Intel GPU guide](https://docs.jax.dev/en/latest/installation.html#intel-gpu) for supported hardware and driver setup.
 
 ### Apple GPUs
 
@@ -131,11 +123,7 @@ python3 -m pip install '.[apple]'
 ```
 
 This extra pins JAX and jaxlib to 0.4.34 and jax-metal to 0.1.1. The versions
-match the minimum combination listed by the
-[Metal plugin](https://pypi.org/project/jax-metal/0.1.1/), rather than allowing
-pip to combine Metal with an unrelated newer JAX release. Follow
-[Apple's setup guide](https://developer.apple.com/metal/jax/) for macOS,
-hardware and Xcode command-line tool requirements.
+match the minimum combination listed by the [Metal plugin](https://pypi.org/project/jax-metal/0.1.1/), rather than allowing pip to combine Metal with an unrelated newer JAX release. Follow [Apple's setup guide](https://developer.apple.com/metal/jax/) for macOS, hardware and Xcode command-line tool requirements.
 
 Metal support is experimental and has not been tested with JaxPaCMAP. Use the
 default `device=None` or a device object from `jax.devices()` to select it.
